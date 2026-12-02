@@ -47,7 +47,7 @@ npm --version
 ### 克隆仓库
 
 ```bash
-git clone git@github.com:a574676848/auto-devnexus.git
+git clone git@github.com:axoncraft/auto-devnexus.git
 cd auto-devnexus
 ```
 

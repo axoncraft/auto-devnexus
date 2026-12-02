@@ -125,7 +125,7 @@ npm i -g @fly-ai/flyai-cli        # fliggy
 ### 2. 安装
 
 ```bash
-git clone git@github.com:a574676848/auto-devnexus.git
+git clone git@github.com:axoncraft/auto-devnexus.git
 cd auto-devnexus
 ```
 
@@ -302,5 +302,5 @@ auto-devnexus/
 ---
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/a574676848">Alex.ZBG</a>
+  Made with ❤️ by <a href="https://github.com/axoncraft">Alex.ZBG</a>
 </p>
