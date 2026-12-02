@@ -38,6 +38,23 @@ def get_issue(issue_key: str):
     # 包含所有自定义字段，以便 AI 能够看到它们的值
     custom_fields = {k: v for k, v in fields.items() if k.startswith('customfield_')}
     clean_data['custom_fields'] = custom_fields
+
+    # 关联工单：BUG 轨据此找关联需求单与需求开发分支（见 events/jira/sop.md 阶段二·五）
+    links = []
+    for link in fields.get('issuelinks') or []:
+        other = link.get('outwardIssue') or link.get('inwardIssue') or {}
+        if not other:
+            continue
+        other_fields = other.get('fields') or {}
+        links.append({
+            "type": (link.get('type') or {}).get('name'),
+            "direction": "outward" if link.get('outwardIssue') else "inward",
+            "key": other.get('key'),
+            "summary": other_fields.get('summary'),
+            "issuetype": (other_fields.get('issuetype') or {}).get('name'),
+            "status": (other_fields.get('status') or {}).get('name'),
+        })
+    clean_data['issuelinks'] = links
     
     # 评论摘要，便于直接查看
     comments = fields.get('comment', {}).get('comments', []) if isinstance(fields.get('comment'), dict) else []

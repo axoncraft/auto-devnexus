@@ -43,7 +43,7 @@ description: 零依赖的 Jira CLI 辅助技能 (基于 Python 3)，专为 Jira 
 
 #### 意图 1.5：查看单个工单详情 (Get Single Issue)
 - **脚本**：`python scripts_py/get_issue.py --issue "<KEY>" --workdir "<用户工作空间 tmp 路径>"`
-- **剧本**：用户说"看看这个单子"、"查一下 TEST-123"。它可以返回所有自定义字段的值，是决策前的重要参考。
+- **剧本**：用户说"看看这个单子"、"查一下 TEST-123"。它可以返回所有自定义字段的值，是决策前的重要参考。另附 `custom_fields`、`comments` 与 `issuelinks`（关联单：类型 / 方向 / 对端 KEY / 标题 / 类型 / 状态），BUG 轨据此定位关联需求单与需求开发分支。
 
 #### 意图 2：智能打单 (Create Issue)
 - **剧本**：用户要求创建一个 Bug、Feature 等。
