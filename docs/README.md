@@ -6,7 +6,7 @@
 
 | 文档 | 读者 | 内容 |
 |------|------|------|
-| [../README.md](../README.md) | 所有人 | 项目定位、22 个 Skill 能力一览、快速开始、凭据约定 |
+| [../README.md](../README.md) | 所有人 | 项目定位、25 个 Skill 能力一览、快速开始、凭据约定 |
 | [getting-started.md](getting-started.md) | 首次使用 | 环境检查、安装、两种调用方式、常见故障排查 |
 | [local-services.md](local-services.md) | 接入第三方服务的人 | 11 个本地服务 Skill 的申请入口、凭据配置、命令速查、能力边界 |
 | [skill-specification.md](skill-specification.md) | Skill 作者 | 目录结构、`SKILL.md` 字段规范、脚本与输出约定、提交检查清单 |

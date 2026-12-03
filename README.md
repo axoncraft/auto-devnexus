@@ -1,7 +1,7 @@
 # Auto-Devnexus
 
 <p align="center">
-  <strong>给 AI 编程助手补上「手和脚」——23 个可直接落地的 Skill 集合</strong>
+  <strong>给 AI 编程助手补上「手和脚」——25 个可直接落地的 Skill 集合</strong>
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
   <a href="#-快速开始">
     <img src="https://img.shields.io/badge/Quick%20Start-5%20minutes-brightgreen" alt="Quick Start">
   </a>
-  <img src="https://img.shields.io/badge/Skills-23-blueviolet" alt="23 Skills">
+  <img src="https://img.shields.io/badge/Skills-25-blueviolet" alt="25 Skills">
   <img src="https://img.shields.io/badge/Python-3.6%2B-3776AB" alt="Python 3.6+">
 </p>
 
@@ -62,7 +62,7 @@ Skill 是一种 AI 可识别的自动化脚本集合：`SKILL.md` 用 frontmatte
 
 ## ✨ 能力一览
 
-23 个 Skill，按用途分组；点击名称进入各自的 `SKILL.md`。
+25 个 Skill，按用途分组；点击名称进入各自的 `SKILL.md`。
 
 ### 工程与研发
 
@@ -75,6 +75,7 @@ Skill 是一种 AI 可识别的自动化脚本集合：`SKILL.md` 用 frontmatte
 | [repo-parser](skills/repo-parser/) | 解析 GitHub 与私有 Git 仓库源码，三级凭证策略加分块深度阅读，防上下文超载 | Python 标准库 |
 | [dev-test](skills/dev-test/) | 测试统一入口，路由到用例编写、冒烟、集成 / e2e、UI 视觉、bug 回归与增量测试等 8 个子手册 | 无 |
 | [cdp-control](skills/cdp-control/) | 用 Chrome DevTools Protocol 驱动并取证 WebView2 / Tauri / Electron / Chrome / 无头 Chromium | Python 标准库 |
+| [mobilecli](skills/mobilecli/) | Android 模拟器与真机自动化：起 AVD、装 APK、点击滑动、截图取证、读 UI 树与 WebView、抓日志 | Node.js + Android SDK |
 
 ### 文档、设计与检索
 
@@ -231,7 +232,7 @@ python skills/kuaidi100/scripts/kd100.py tools
 
 ```text
 auto-devnexus/
-├── skills/                     # 23 个 Skill，每个都是 SKILL.md 加可选 scripts/ 的自包含目录
+├── skills/                     # 25 个 Skill，每个都是 SKILL.md 加可选 scripts/ 的自包含目录
 │   ├── gitnexus-setup/         # 代码图谱：环境初始化
 │   ├── gitnexus-wiki/          # 代码图谱：架构 Wiki 生成
 │   ├── codebase-memory-mcp-setup/  # CBM 安装与维护
@@ -239,6 +240,7 @@ auto-devnexus/
 │   ├── repo-parser/            # 仓库源码解析（scripts/）
 │   ├── dev-test/               # 测试路由入口加 8 个子手册 AGENT.md
 │   ├── cdp-control/            # Chromium 界面驱动与取证（references/ 附协议速查）
+│   ├── mobilecli/              # Android 模拟器与真机自动化（scripts/mobilecli.py）
 │   ├── open-source-docs/       # 文档建设方法论（Reference.md 附模板与检查清单）
 │   ├── frontend-ui-ux/         # 前端与设计系统（references/ 共 9 篇）
 │   ├── image-generation/       # 图像生成（config.toml 声明模型）
