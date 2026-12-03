@@ -61,7 +61,7 @@ adb shell wm dismiss-keyguard
 
 ```powershell
 # Windows：计划任务脱离会话树（SYSTEM 身份，无需登录会话）
-$action    = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument '-NoProfile -ExecutionPolicy Bypass -File C:\path\task.ps1'
+$action    = New-ScheduledTaskAction -Execute 'pwsh.exe' -Argument '-NoProfile -File C:\path\task.ps1'
 $principal = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
 Register-ScheduledTask -TaskName 'AndroidAvdTask' -Action $action -Principal $principal -Force
 Start-ScheduledTask -TaskName 'AndroidAvdTask'
@@ -105,3 +105,15 @@ setsid <command> > log.txt 2>&1 < /dev/null &
 **根因**：AVD 内存分配偏低（默认 2 GB 左右），叠加宿主上其他负载（容器、IDE、浏览器）后余量不足。
 
 **处置**：把 `hw.ramSize` 提到 4096；同时确认宿主同一时刻只开一台 AVD。宿主要跑 Docker / WSL2 时，注意给它们和 AVD 之间的总量留出余量，不要都顶到上限。
+
+## 7. 计划任务返回 0x1，脚本自己的日志一行都没生成
+
+**现象**：计划任务 `LastTaskResult = 0x1`；脚本内部的日志文件根本没被创建。奇怪的是同一脚本在交互式会话里手动跑没问题。
+
+**两个常见根因**：
+
+1. **脚本编码**。Windows PowerShell 5.1 会把「无 BOM 的 UTF-8」按 ANSI/GBK 解码，中文注释的字节可能连带吃掉行尾换行，于是 `#` 注释把下一行吞进注释、花括号配对被破坏，整个脚本**解析失败** → 退出码 1，正文一行都没执行，日志自然不存在。
+   处置：交给 `-File` 执行的 `.ps1` 要么纯 ASCII、要么存成 UTF-8 with BOM；更省事的做法是统一用 **pwsh 7**（默认按 UTF-8 解析），对应 `New-ScheduledTaskAction -Execute 'pwsh.exe'`。
+2. **主体与登录会话不匹配**。`-LogonType S4U` 在部分机器上直接失败；`-LogonType Interactive` 要求该用户有活动会话，重启后无人登录就不会触发。要让守护任务在**重启后无人登录**时也能拉起，用 `-UserId 'SYSTEM' -LogonType ServiceAccount`，并把脚本里依赖 `%APPDATA%`、`$HOME` 的路径全部改成绝对路径。
+
+**最快的判定方式**：在能跑的会话里用完全相同的命令行手动执行一次 `pwsh -NoProfile -File <脚本>`，拿到真实报错再对症；不要对着计划任务的历史结果猜。

@@ -172,7 +172,7 @@ python scripts/mobilecli.py stop --avd <avd-name>
 
 ```powershell
 # Windows：用计划任务脱离会话树
-$action  = New-ScheduledTaskAction -Execute 'powershell.exe' `
+$action  = New-ScheduledTaskAction -Execute 'pwsh.exe' `
              -Argument '-NoProfile -ExecutionPolicy Bypass -File C:\path\to\task.ps1'
 $principal = New-ScheduledTaskPrincipal -UserId 'SYSTEM' -LogonType ServiceAccount -RunLevel Highest
 Register-ScheduledTask -TaskName 'AndroidAvdTask' -Action $action -Principal $principal -Force

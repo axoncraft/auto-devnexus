@@ -133,7 +133,18 @@ def boot_completed(adb, serial):
 
 
 def avd_name_of(adb, serial):
-    """用 adb 反查 serial 对应的 AVD 名；拿不到时返回 None。"""
+    """反查 serial 对应的 AVD 名；拿不到时返回 None。
+
+    优先读系统属性 ro.boot.qemu.avd_name：它只走 adb shell，不依赖 emulator
+    console 的认证令牌。跨用户运行时（例如设备由 SYSTEM 起的、脚本以普通用户跑）
+    `adb emu avd name` 会因为拿不到 ~/.emulator_console_auth_token 返回 KO，
+    这正是「设备明明在线却认不出是哪台 AVD」的常见原因。
+    """
+    rc, out = run([str(adb), "-s", serial, "shell", "getprop", "ro.boot.qemu.avd_name"], timeout=15)
+    if rc == 0 and out:
+        line = out.strip().splitlines()[0].strip()
+        if line:
+            return line
     rc, out = run([str(adb), "-s", serial, "emu", "avd", "name"], timeout=15)
     if rc != 0 or not out:
         return None
