@@ -19,6 +19,7 @@ skills/cdp-control/scripts/__pycache__/
 skills/my-coffee/*token*
 skills/kuaidi100/*key*
 skills/cloudflare/config.json
+skills/dnshe/config.json
 skills/baidupan/credentials.json
 skills/mijia/ha.json
 skills/mijia/ha_mcp_token.txt

@@ -34,6 +34,7 @@
 | `didi` | `DIDI_DATA_DIR` | `~/.didi/` |
 | `mail` | `MAIL_DATA_DIR` | `~/.mail/` |
 | `rails` | `RAILS_DATA_DIR` | `~/.rails/` |
+| `dnshe` | `DNSHE_DATA_DIR` | `~/.dnshe/` |
 
 三个例外：`fliggy` 走官方 CLI，配置固定在 `~/.flyai/`；`memos` 走官方 CLI，配置固定在 `~/.config/memos-cli/`；`cloudflare` 的配置路径由脚本内约定，不提供重定向。三者都由各自的上游工具管理位置。
 
@@ -317,6 +318,36 @@ python $py raw GET /user/tokens/verify            # 任意端点逃生口
 ```
 
 **边界**：删除记录必须带 `--yes`，否则脚本直接拒绝执行；这是唯一一处刻意增加摩擦的写操作。
+
+---
+
+## DNSHE（dnshe）
+
+REST API，脚本 `skills/dnshe/scripts/dnshe.py`。
+
+**申请**：客户区「免费域名管理 → API 管理 → 创建 API Key」，API Secret 只显示一次。
+
+**凭据**：`~/.dnshe/config.json`（api_key、api_secret），或环境变量 `DNSHE_API_KEY` / `DNSHE_API_SECRET`。
+
+**命令**：
+
+```bash
+python $py domains --all
+python $py domain 123
+python $py domain-register myapp us.ci
+python $py domain-renew 123 --yes
+python $py domain-delete 123 --yes
+python $py dns 123
+python $py dns-create 123 --type A --name '@' --content 1.2.3.4
+python $py dns-update --id 456 --content 5.6.7.8
+python $py dns-delete --id 456 --yes
+python $py quota
+python $py keys
+python $py whois foo.us.ci
+python $py raw subdomains list --param page=1
+```
+
+**边界**：删除子域名会连带删除其下全部 DNS 记录，删除与续期都必须带 `--yes`；续期可能扣余额。API 位于 Cloudflare 之后，脚本已内置浏览器 UA 规避 1010 拦截。
 
 ---
 

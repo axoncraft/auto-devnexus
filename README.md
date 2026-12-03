@@ -1,7 +1,7 @@
 # Auto-Devnexus
 
 <p align="center">
-  <strong>给 AI 编程助手补上「手和脚」——22 个可直接落地的 Skill 集合</strong>
+  <strong>给 AI 编程助手补上「手和脚」——23 个可直接落地的 Skill 集合</strong>
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
   <a href="#-快速开始">
     <img src="https://img.shields.io/badge/Quick%20Start-5%20minutes-brightgreen" alt="Quick Start">
   </a>
-  <img src="https://img.shields.io/badge/Skills-22-blueviolet" alt="22 Skills">
+  <img src="https://img.shields.io/badge/Skills-23-blueviolet" alt="23 Skills">
   <img src="https://img.shields.io/badge/Python-3.6%2B-3776AB" alt="Python 3.6+">
 </p>
 
@@ -62,7 +62,7 @@ Skill 是一种 AI 可识别的自动化脚本集合：`SKILL.md` 用 frontmatte
 
 ## ✨ 能力一览
 
-22 个 Skill，按用途分组；点击名称进入各自的 `SKILL.md`。
+23 个 Skill，按用途分组；点击名称进入各自的 `SKILL.md`。
 
 ### 工程与研发
 
@@ -102,6 +102,7 @@ Skill 是一种 AI 可识别的自动化脚本集合：`SKILL.md` 用 frontmatte
 | [mail](skills/mail/) | 邮箱：IMAP 读信与检索、SMTP 发信，QQ / 163 / Gmail 多账号 | IMAP 与 SMTP |
 | [memos](skills/memos/) | 凭据库：按服务存取密码、Key、Token | 官方 CLI `memos-cli` |
 | [cloudflare](skills/cloudflare/) | Cloudflare：域名与 DNS 增删改、缓存清理、任意 API 调用 | REST API 转 `cf.py` |
+| [dnshe](skills/dnshe/) | DNSHE 免费域名：子域名注册/续期/删除、DNS 记录增删改查、配额与 WHOIS | REST API 转 `dnshe.py` |
 
 ---
 
@@ -197,6 +198,7 @@ python skills/kuaidi100/scripts/kd100.py tools
 | `kuaidi100` | `KUAIDI100_API_KEY` | `~/.kuaidi100/key.txt` |
 | `fliggy` | `FLYAI_API_KEY` | `~/.flyai/config.json`（由 `flyai config set` 写入） |
 | `cloudflare` | `CLOUDFLARE_API_TOKEN` | `~/.cloudflare/config.json` |
+| `dnshe` | `DNSHE_API_KEY` / `DNSHE_API_SECRET` | `~/.dnshe/config.json` |
 | `mijia` | — | `~/.mijia/ha.json`（HA 地址与账号）加 `~/.mijia/ha_mcp_token.txt`（长期访问令牌） |
 | `baidupan` | — | `~/.baidupan/credentials.json` |
 | `amap` | — | `~/.amap/key.txt` |
@@ -229,7 +231,7 @@ python skills/kuaidi100/scripts/kd100.py tools
 
 ```text
 auto-devnexus/
-├── skills/                     # 22 个 Skill，每个都是 SKILL.md 加可选 scripts/ 的自包含目录
+├── skills/                     # 23 个 Skill，每个都是 SKILL.md 加可选 scripts/ 的自包含目录
 │   ├── gitnexus-setup/         # 代码图谱：环境初始化
 │   ├── gitnexus-wiki/          # 代码图谱：架构 Wiki 生成
 │   ├── codebase-memory-mcp-setup/  # CBM 安装与维护
@@ -243,7 +245,7 @@ auto-devnexus/
 │   ├── web-search/             # 四路并行搜索（.env 配置各源 Key）
 │   ├── my-coffee/  kuaidi100/  didi/                 # 官方 MCP 转本地 CLI 封装
 │   ├── fliggy/  memos/                               # 官方 CLI 封装
-│   ├── rails/  amap/  baidupan/  mijia/  mail/  cloudflare/   # 官网链路 / REST / IMAP
+│   ├── rails/  amap/  baidupan/  mijia/  mail/  cloudflare/  dnshe/   # 官网链路 / REST / IMAP
 │   └── ...                     # 每个目录内的 SKILL.md 是唯一权威说明
 ├── scripts/windows/wezterm/    # 通用 Windows 自动化脚本
 ├── docs/                       # 文档中心（索引见 docs/README.md）
@@ -261,7 +263,7 @@ auto-devnexus/
 |------|------|
 | [docs/README.md](docs/README.md) | 文档中心索引，按「入门 / 接入 / 规范 / 排障」分流 |
 | [docs/getting-started.md](docs/getting-started.md) | 从零到第一次成功调用：环境检查、安装、两种调用方式、常见故障 |
-| [docs/local-services.md](docs/local-services.md) | 11 个本地服务接入的申请入口、凭据配置、命令速查与能力边界 |
+| [docs/local-services.md](docs/local-services.md) | 12 个本地服务接入的申请入口、凭据配置、命令速查与能力边界 |
 | [docs/skill-specification.md](docs/skill-specification.md) | Skill 的目录结构、`SKILL.md` 字段规范、脚本与输出约定 |
 | [docs/windows-wezterm.md](docs/windows-wezterm.md) | WezTerm 一键安装脚本的目录位置、生成文件与备份策略 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 分支、提交、PR 与新增 Skill 的流程 |
