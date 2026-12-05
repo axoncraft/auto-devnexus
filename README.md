@@ -1,7 +1,7 @@
 # Auto-Devnexus
 
 <p align="center">
-  <strong>给 AI 编程助手补上「手和脚」——25 个可直接落地的 Skill 集合</strong>
+  <strong>给 AI 编程助手补上「手和脚」——32 个可直接落地的 Skill 集合</strong>
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
   <a href="#-快速开始">
     <img src="https://img.shields.io/badge/Quick%20Start-5%20minutes-brightgreen" alt="Quick Start">
   </a>
-  <img src="https://img.shields.io/badge/Skills-25-blueviolet" alt="25 Skills">
+  <img src="https://img.shields.io/badge/Skills-32-blueviolet" alt="32 Skills">
   <img src="https://img.shields.io/badge/Python-3.6%2B-3776AB" alt="Python 3.6+">
 </p>
 
@@ -82,7 +82,14 @@ Skill 是一种 AI 可识别的自动化脚本集合：`SKILL.md` 用 frontmatte
 | Skill | 能力 | 依赖 |
 |-------|------|------|
 | [open-source-docs](skills/open-source-docs/) | 开源项目文档建设方法论：README 门面、docs 信息架构、命名纠偏、中文友好化 | 无 |
-| [frontend-ui-ux](skills/frontend-ui-ux/) | 全栈前端与 UI/UX 系统：视觉 Token、高阶微动效、高转化落地页、Image-to-Code、品牌全案 | 无 |
+| [frontend-ui-ux](skills/frontend-ui-ux/) | 前端与 UI/UX 能力总入口：按场景路由到 7 个专项技能，承载共享设计底座 | 无 |
+| [frontend-audit-redesign](skills/frontend-audit-redesign/) | 既有前端界面审计与渐进重构，保护路由、URL、SEO 与埋点 | 无 |
+| [frontend-image-to-code](skills/frontend-image-to-code/) | 参考图、截图或设计稿转代码，像素级防漂移还原 | 无 |
+| [frontend-ui-imagegen](skills/frontend-ui-imagegen/) | 界面原型生图：Web 一段一图、Mobile 真机流、手绘编号化提示词 | 生图模型（可选） |
+| [frontend-design-system](skills/frontend-design-system/) | 生成供 Agent 解析的语义化 DESIGN.md 设计契约 | 无 |
+| [frontend-landing-page](skills/frontend-landing-page/) | 高转化落地页：页结构、转化文案、SEO/AEO、状态矩阵 | 无 |
+| [frontend-design-to-motion](skills/frontend-design-to-motion/) | 设计稿保真重建、故事循环、确定性导出 MP4 与 GIF | Node + ffmpeg |
+| [frontend-logo](skills/frontend-logo/) | 标志设计：Brief、三概念、SVG 工艺、体检与变体导出 | Python 标准库 |
 | [image-generation](skills/image-generation/) | 按 `config.toml` 声明的图像模型生成或编辑图片 | Python 标准库 + 模型 Key |
 | [web-search](skills/web-search/) | 四路并行搜索与抓取（Bing RSS / AnySearch / TinyFish / Tavily），跨源去重后按共识排序 | Python 标准库 + 各源 Key |
 
@@ -232,7 +239,7 @@ python skills/kuaidi100/scripts/kd100.py tools
 
 ```text
 auto-devnexus/
-├── skills/                     # 25 个 Skill，每个都是 SKILL.md 加可选 scripts/ 的自包含目录
+├── skills/                     # 32 个 Skill，每个都是 SKILL.md 加可选 scripts/ 的自包含目录
 │   ├── gitnexus-setup/         # 代码图谱：环境初始化
 │   ├── gitnexus-wiki/          # 代码图谱：架构 Wiki 生成
 │   ├── codebase-memory-mcp-setup/  # CBM 安装与维护
@@ -242,7 +249,14 @@ auto-devnexus/
 │   ├── cdp-control/            # Chromium 界面驱动与取证（references/ 附协议速查）
 │   ├── mobilecli/              # Android 模拟器与真机自动化（scripts/mobilecli.py）
 │   ├── open-source-docs/       # 文档建设方法论（Reference.md 附模板与检查清单）
-│   ├── frontend-ui-ux/         # 前端与设计系统（references/ 共 9 篇）
+│   ├── frontend-ui-ux/         # 前端与设计能力路由（references/ 共享底座 13 篇）
+│   ├── frontend-audit-redesign/    # 既有界面审计与渐进重构
+│   ├── frontend-image-to-code/     # 参考图或设计稿转代码
+│   ├── frontend-ui-imagegen/       # 界面原型生图（vendor/handraw-style）
+│   ├── frontend-design-system/     # 语义化 DESIGN.md 设计契约
+│   ├── frontend-landing-page/      # 高转化落地页
+│   ├── frontend-design-to-motion/  # 设计转动态展演
+│   ├── frontend-logo/              # 标志设计（scripts/logo 与 vendor）
 │   ├── image-generation/       # 图像生成（config.toml 声明模型）
 │   ├── web-search/             # 四路并行搜索（.env 配置各源 Key）
 │   ├── my-coffee/  kuaidi100/  didi/                 # 官方 MCP 转本地 CLI 封装
